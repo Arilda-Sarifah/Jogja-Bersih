@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogja Bersih – Masuk Petugas</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="top"></header>
+  <main class="wrap" style="min-height: 70vh; align-content: center">
+    <section class="card auth" style="padding: 1.6rem">
+      <h1 style="font-size: 1.5rem">Masuk petugas</h1>
+      <p class="muted">Khusus petugas dinas untuk meninjau laporan, membaca analisis spasial, dan mencatat keputusan penanganan.</p>
+      <form id="login">
+        <label>Email<input name="email" type="email" required autocomplete="username"></label>
+        <label>Kata sandi<input name="password" type="password" required autocomplete="current-password"></label>
+        <button type="submit" style="width:100%">Masuk ke panel admin</button>
+      </form>
+      <p class="muted" style="margin-bottom:0">Warga cukup <a href="/lapor">melapor di sini</a>. Akun petugas dibuat oleh administrator.</p>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="/static/js/common.js"></script>
+  <script>
+    renderHeader("/admin", null);
+    api("/api/auth/me").then((u) => { if (u.role === "petugas") location.href = "/dashboard"; }).catch(() => {});
+    $("#login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const button = $("button[type=submit]", e.target);
+      button.disabled = true;
+      try {
+        const user = await api("/api/auth/login", { method: "POST", json: Object.fromEntries(new FormData(e.target)) });
+        if (user.role !== "petugas") {
+          await api("/api/auth/logout", { method: "POST" });
+          throw new Error("Akun ini bukan akun petugas. Warga melapor melalui halaman Lapor Sampah.");
+        }
+        location.href = "/dashboard";
+      } catch (err) { fail(err); } finally { button.disabled = false; }
+    });
+  </script>
+</body>
+</html>

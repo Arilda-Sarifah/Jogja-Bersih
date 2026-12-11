@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogja Bersih – Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="top"></header>
+  <main class="dash" id="dash">
+    <div class="full stats" id="stats"></div>
+    <div class="full notice warn hidden" id="demo-warning"></div>
+    <div class="full tabs" id="tabs" role="tablist"></div>
+    <form class="full card row" id="filters">
+      <label>Dari tanggal<input type="date" name="date_from"></label>
+      <label>Sampai tanggal<input type="date" name="date_to"></label>
+      <label>Keparahan minimal<select name="min_severity">
+        <option value="1">1 · Ringan</option><option value="2">2 · Sedang</option>
+        <option value="3">3 · Berat</option><option value="4">4 · Kritis</option></select></label>
+      <label>Cakupan data<select name="open_only">
+        <option value="false">Semua terverifikasi + selesai</option>
+        <option value="true">Hanya yang belum ditangani</option></select></label>
+      <button type="submit">Terapkan</button>
+      <a class="btn ghost" href="/api/export/reports.csv">Unduh CSV</a>
+    </form>
+    <div id="map" class="map"></div>
+    <aside id="panel" aria-live="polite"></aside>
+  </main>
+
+  <dialog id="decision">
+    <form method="dialog" id="decision-form">
+      <h2>Catat keputusan penanganan</h2>
+      <label>Judul<input name="title" required minlength="3" maxlength="150"></label>
+      <label>Tindakan<select name="action_type"></select></label>
+      <label>Target selesai (opsional)<input type="date" name="due_date"></label>
+      <label>Catatan<textarea name="note" rows="3" maxlength="1000"></textarea></label>
+      <p class="muted" id="decision-where"></p>
+      <div class="row"><button type="submit" value="save">Simpan</button>
+        <button type="button" class="ghost" id="decision-cancel">Batal</button></div>
+    </form>
+  </dialog>
+  <div id="tip"></div>
+  <div id="toast" role="status"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

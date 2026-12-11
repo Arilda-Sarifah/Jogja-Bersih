@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogja Bersih – Lapor Sampah</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="top"></header>
+  <main class="wrap" style="max-width: 1120px">
+    <div>
+      <h1 style="font-size: 1.7rem">Laporkan sampah liar</h1>
+      <p class="muted">Foto tumpukan sampah, lokasi terdeteksi otomatis, lalu petugas akan memeriksa laporan Anda.</p>
+    </div>
+    <section class="card auth hidden" id="auth">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" role="tab" data-show="login" aria-selected="true">Masuk</button>
+        <button type="button" role="tab" data-show="register" aria-selected="false">Daftar</button>
+      </div>
+      <form id="login">
+        <label>Email<input name="email" type="email" required autocomplete="username"></label>
+        <label>Kata sandi<input name="password" type="password" required autocomplete="current-password"></label>
+        <button type="submit" style="width:100%">Masuk</button>
+      </form>
+      <form id="register" class="hidden">
+        <label>Nama lengkap<input name="nama" required minlength="2" maxlength="100" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Nomor HP<input name="no_hp" required inputmode="tel" placeholder="081234567890" autocomplete="tel"></label>
+        <label>Kata sandi (minimal 8 karakter)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+        <button type="submit" style="width:100%">Daftar &amp; mulai melapor</button>
+      </form>
+    </section>
+    <div class="notice info hidden" id="officer-note">Anda masuk sebagai petugas. Pelaporan hanya untuk akun warga; buka <a href="/dashboard">panel admin</a>.</div>
+    <div class="cols" id="app">
+    <form id="form" class="card">
+      <div class="steps"><b>1</b><h2 style="margin:0">Foto sampah</h2></div>
+      <label>Ambil foto di lokasi
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" required></label>
+      <img id="preview" class="photo hidden" alt="Pratinjau foto sampah">
+
+      <div class="steps" style="margin-top:1.1rem"><b>2</b><h2 style="margin:0">Lokasi (otomatis)</h2></div>
+      <div id="gps" class="notice" aria-live="polite">Lokasi dideteksi setelah foto dipilih.</div>
+      <p class="row" style="margin-top:.6rem">
+        <button type="button" class="ghost" id="detect">Deteksi ulang lokasi</button>
+        <button type="button" class="ghost hidden" id="manual">Pilih di peta (mode uji)</button>
+      </p>
+      <div id="minimap" class="map"></div>
+      <div id="quota" class="notice hidden" style="margin-top:.6rem"></div>
+
+      <div class="steps" style="margin-top:1.1rem"><b>3</b><h2 style="margin:0">Kirim</h2></div>
+      <label>Keterangan (opsional)
+        <textarea id="description" maxlength="500" rows="3" placeholder="Contoh: menutup saluran air di pinggir jalan"></textarea></label>
+      <button type="submit" id="send" disabled>Kirim laporan</button>
+      <p class="muted" id="rule"></p>
+    </form>
+    <section class="card">
+      <h2>Riwayat laporan saya</h2>
+      <div id="history" class="list"></div>
+    </section>
+    </div>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/lapor.js"></script>
+</body>
+</html>

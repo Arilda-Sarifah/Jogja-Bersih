@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogja Bersih – Peta Sampah Liar Kota Yogyakarta</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <section class="hero">
+    <header class="top"></header>
+    <div class="in">
+      <h1>Sampah liar di Yogyakarta,<br><em>terpetakan dan ditangani.</em></h1>
+      <p class="lead">Warga melapor lewat foto dan lokasi otomatis. Petugas memverifikasi, lalu analisis spasial menunjukkan
+        titik penumpukan yang paling perlu ditangani lebih dulu.</p>
+      <div class="cta">
+        <a class="btn" href="/lapor">Laporkan sampah</a>
+        <a class="btn ghost" href="#peta">Lihat peta &amp; peringkat</a>
+      </div>
+      <div class="stats" id="stats" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <main class="wrap" style="max-width: 1240px">
+    <div id="demo" class="notice warn hidden"></div>
+
+    <section id="peta">
+      <div class="sec-title"><h2>Peta penumpukan &amp; peringkat</h2><span class="muted" id="updated"></span></div>
+      <div class="home-grid">
+        <div class="card">
+          <div class="toggles" id="toggles">
+            <label><input type="checkbox" data-layer="heat" checked>Heatmap</label>
+            <label><input type="checkbox" data-layer="rank" checked>Peringkat</label>
+            <label><input type="checkbox" data-layer="clusters">Klaster</label>
+            <label><input type="checkbox" data-layer="decisions">Keputusan</label>
+            <label><input type="checkbox" data-layer="fac">Tempat sampah</label>
+          </div>
+          <div id="home-map" class="map"></div>
+          <div class="legend" style="margin-top:.6rem; justify-content: space-between; align-items:center">
+            <span class="muted">Heatmap berbobot tingkat keparahan hasil review petugas.</span>
+            <span style="display:flex; gap:.5rem; align-items:center">Rendah
+              <span class="ramp" style="width:120px; background:linear-gradient(90deg,#ffe0b2,#fdae6b,#f47230,#c83719,#7d1517)"></span>Tinggi</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="sec-title"><h2>Peringkat penumpukan</h2>
+            <div class="seg" role="group" aria-label="Urutkan peringkat">
+              <button data-sort="score" aria-pressed="true">Skor prioritas</button>
+              <button data-sort="reports" aria-pressed="false">Jumlah laporan</button>
+            </div></div>
+          <p class="muted">Lokasi dengan laporan belum ditangani. Klik untuk melihatnya di peta.</p>
+          <div class="rank-list" id="ranking"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title"><h2>Hasil analisis spasial</h2><span class="muted" id="period"></span></div>
+      <div class="an-grid" id="analysis"></div>
+    </section>
+
+    <section>
+      <div class="sec-title"><h2>Keputusan yang diambil</h2></div>
+      <div class="card" id="decisions"></div>
+    </section>
+  </main>
+
+  <footer class="site">Jogja Bersih · Hanya laporan yang sudah diverifikasi petugas yang dianalisis · Wilayah uji: Kota Yogyakarta + 5 km di sekelilingnya.
+    <br>Peta &copy; kontributor OpenStreetMap.</footer>
+  <div id="tip"></div>
+  <div id="toast" role="status"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogja Bersih – Review Laporan</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="top"></header>
+  <main class="wrap" style="max-width: 1300px">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-start">
+      <section class="card" style="flex:1 1 280px; max-width:100%">
+        <div id="queue" class="list"></div>
+        <p class="row" style="margin-top:.6rem">
+          <button class="ghost small" id="prev">Sebelumnya</button>
+          <button class="ghost small" id="next">Berikutnya</button>
+        </p>
+      </section>
+      <section class="card" style="flex:3 1 480px; min-width:0">
+        <p id="empty" class="muted">Pilih laporan di daftar untuk diperiksa.</p>
+        <div id="detail" class="hidden">
+          <div id="info"></div>
+          <div class="cols">
+            <div><a id="photolink" target="_blank" rel="noopener"><img id="photo" class="photo" alt="Foto laporan"></a></div>
+            <div>
+              <div id="minimap" class="map"></div>
+              <p class="muted">Lingkaran = radius 75 m untuk memeriksa laporan di sekitar.</p>
+            </div>
+          </div>
+          <div id="nearby"></div>
+          <form id="form">
+            <h3>Penilaian tingkat penumpukan</h3>
+            <div class="sev-options" id="severity"></div>
+            <div class="row">
+              <label>Perkiraan volume (m³, opsional)<input id="volume" type="number" min="0" max="10000" step="0.1"></label>
+            </div>
+            <label style="margin-top:.75rem">Catatan petugas (wajib bila ditolak)<textarea id="note" rows="2" maxlength="500"></textarea></label>
+            <div class="row" id="buttons"></div>
+          </form>
+          <div id="logs"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/review.js"></script>
+</body>
+</html>
